@@ -61,7 +61,7 @@ const canvas = document.querySelector('canvas.webgl')
 // Scene
 const scene = new THREE.Scene()
 scene.add(overlay)
-const hitSound = new Audio('/sounds/hit.mp3');
+const hitSound = new Audio('/sound*****.mp3');
 
 const playHitSound = (collision) =>{
 
@@ -129,7 +129,8 @@ gltfLoader.load(
 
 
 const textureLoader = new THREE.TextureLoader(loadingManager)
-const matcapTexture = textureLoader.load('/textures/matcaps/7.png');
+const loadSRGB = (url) => { const t = textureLoader.load(url); t.colorSpace = THREE.SRGBColorSpace; return t }
+const matcapTexture = loadSRGB('/textures/matcaps/7.png');
 
 /**
  * Textures
@@ -146,15 +147,16 @@ const environmentMapTexture = cubeTextureLoader.load([
     '/textures/cubeMaps/09/nz.png'
     
 ])
+environmentMapTexture.colorSpace = THREE.SRGBColorSpace
 
 
 /**
  * Lights
  */
- const ambientLight = new THREE.AmbientLight(0xffffff, 0.7)
+ const ambientLight = new THREE.AmbientLight(0xffffff, 0.7 * Math.PI)
  scene.add(ambientLight)
  
- const directionalLight = new THREE.DirectionalLight(0xffffff, 0.2)
+ const directionalLight = new THREE.DirectionalLight(0xffffff, 0.2 * Math.PI)
  directionalLight.castShadow = true
  directionalLight.shadow.mapSize.set(1024, 1024)
  directionalLight.shadow.camera.far = 15
@@ -165,7 +167,7 @@ const environmentMapTexture = cubeTextureLoader.load([
  directionalLight.position.set(5, 5, 5)
  scene.add(directionalLight)
  
- const light = new THREE.HemisphereLight(0xffffff,0xffffff,0.3)
+ const light = new THREE.HemisphereLight(0xffffff,0xffffff,0.3 * Math.PI)
  light.position.set(-85, 10, 0) // x: -85, y: 130, z: 0 
  scene.add(light);
 
@@ -220,7 +222,7 @@ const environmentMapTexture = cubeTextureLoader.load([
  
  const objectsToUpdate = []
  
- const sphereGeometry = new THREE.SphereBufferGeometry(1 , 20 , 20);
+ const sphereGeometry = new THREE.SphereGeometry(1 , 20 , 20);
  const sphereMateriral = new THREE.MeshStandardMaterial({
      metalness : 0.3,
      roughness : 0.4,
@@ -317,7 +319,7 @@ window.addEventListener('click', () =>
     }
 })
 
-const color = textureLoader.load('/textures/floor02/Stylized_Grass_003_basecolor.jpg')
+const color = loadSRGB('/textures/floor02/Stylized_Grass_003_basecolor.jpg')
 const ao = textureLoader.load('/textures/floor02/Stylized_Grass_003_ambientOcclusion.jpg');
 const normal = textureLoader.load('/textures/floor02/Stylized_Grass_003_normal.jpg');
 const roughness = textureLoader.load('/textures/floor02/Stylized_Grass_003_roughness.jpg');
@@ -596,7 +598,7 @@ const createSphere = (radius , position)=>{
 
 createSphere(0.5 , {x:-205 , y:3 , z:0});       //-205 -145 -85 -25 z=10
 
-const colortexture = textureLoader.load('/textures/floor01/Subway_tiles_001_COLOR.jpg')
+const colortexture = loadSRGB('/textures/floor01/Subway_tiles_001_COLOR.jpg')
 const aotexture = textureLoader.load('/textures/floor01/Subway_tiles_001_OCC.jpg');
 const normaltexture = textureLoader.load('/textures/floor01/Subway_tiles_001_NORM.jpg');
 const roughnessmap = textureLoader.load('/textures/floor01/Subway_tiles_001_ROUGH.jpg');
@@ -690,8 +692,8 @@ const createFakeBox = (width, height, depth, position) =>
 
 const FakeBox = (width, height, depth, position) =>
 {
-    const texture1 = textureLoader.load('/textures/images/04.png')
-    const texture2 = textureLoader.load('/textures/images/05.png')
+    const texture1 = loadSRGB('/textures/images/04.png')
+    const texture2 = loadSRGB('/textures/images/05.png')
     const Material = new THREE.MeshPhongMaterial({
         map : position.z > 0 ? texture1 : texture2
     })
@@ -707,9 +709,9 @@ const infoBoxes = [];
 
 const createInfoBox = (width, height, depth, position , name , index) => 
 {
-    const texture1 = textureLoader.load('/textures/images/01.png')
-    const texture2 = textureLoader.load('/textures/images/02.png')
-    const texture3 = textureLoader.load('/textures/images/03.png')
+    const texture1 = loadSRGB('/textures/images/01.png')
+    const texture2 = loadSRGB('/textures/images/02.png')
+    const texture3 = loadSRGB('/textures/images/03.png')
     const boxGeometry = new THREE.BoxGeometry(1, 1, 1)
     const boxMaterial1 = new THREE.MeshPhongMaterial({
         map : texture1
@@ -753,7 +755,7 @@ const createInfoBox = (width, height, depth, position , name , index) =>
     scene.add(mesh)
     infoBoxes.push(mesh);
 }
-const texture01 = textureLoader.load('/textures/images/06.png')
+const texture01 = loadSRGB('/textures/images/06.png')
 const frontBoxGeometry = new THREE.BoxGeometry(1, 1, 1)
 const frontBoxMaterial = new THREE.MeshPhongMaterial({
     map: texture01
@@ -1277,3 +1279,5 @@ const tick = () =>
 }
 
 tick()
+
+
